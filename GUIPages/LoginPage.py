@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import json
-from BasePage import BasePage
+from GUIPages.BasePage import BasePage
 
 class LoginPage(BasePage):
     def create_widgets(self):

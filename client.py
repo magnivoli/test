@@ -32,3 +32,18 @@ class Client():
 
     def set_callback(self, callback_func):
         self.response_callback = callback_func
+
+    def create_video_socket(self):
+        open_video_stream = {
+            "action":"open_video_stream",
+            "port":5556
+        }
+        self.send_message(json.dumps(open_video_stream))
+        self.video_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.video_socket.connect(('localhost', 5556))
+
+    def send_video_frame(self,framebytes: bytes):
+        print(len(framebytes))
+
+        self.video_socket.send(framebytes)
+

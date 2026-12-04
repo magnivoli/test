@@ -1,9 +1,8 @@
 import tkinter as tk
-
-from WelcomePage import WelcomePage
-from LoginPage import LoginPage
-from SignUpPage import SignUpPage
-from MainChatPage import MainChatPage
+from GUIPages.WelcomePage import WelcomePage
+from GUIPages.LoginPage import LoginPage
+from GUIPages.SignUpPage import SignUpPage
+from GUIPages.MainChatPage import MainChatPage
 from client import Client
 
 class AppController(tk.Tk):

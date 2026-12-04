@@ -52,6 +52,12 @@ class Server():
                         "message": message
                     }
                     client_socket.send(json.dumps(response_payload).encode())
+                elif action == "open_video_stream":
+
+                    port = request.get("port")
+                    video_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                    video_socket.bind(('localhost', port))
+
 
             except json.JSONDecodeError:
                 error_response = {"status": "error", "message": "Invalid JSON format"}

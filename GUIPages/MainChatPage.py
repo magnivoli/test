@@ -1,5 +1,8 @@
 import tkinter as tk
-from BasePage import BasePage
+from GUIPages.BasePage import BasePage
+import cv2
+from PIL import Image, ImageTk
+
 
 class MainChatPage(BasePage):
     def create_widgets(self):
@@ -15,10 +18,37 @@ class MainChatPage(BasePage):
 
         my_cam_frame = tk.Frame(video_container, bg=self.accent_blue, bd=2, relief="ridge")
         my_cam_frame.pack(side="right", fill="both", expand=True, padx=(8, 0))
+        my_cam_frame.pack_propagate(False)  # <-- Stops the image from expanding the frame
 
-        lbl_my = tk.Label(my_cam_frame, text="your screen", font=("Helvetica", 16, "bold"), bg=self.accent_blue,
-                          fg="white")
-        lbl_my.place(relx=0.5, rely=0.5, anchor="center")
+        stream = cv2.VideoCapture(0)
+        label = tk.Label(my_cam_frame, bg=self.accent_blue)
+        label.pack(fill="both", expand=True)
+        self.controller.client.create_video_socket()
+
+        def show_frames():
+            ret, frame = stream.read()
+            if ret:
+                # Subtract border width (bd=2 on each side = 4px) so it doesn't trigger a resize loop
+                w = my_cam_frame.winfo_width() - 4
+                h = my_cam_frame.winfo_height() - 4
+
+                if w > 1 and h > 1:
+                    frame = cv2.resize(frame, (w, h))
+
+                cv2image = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                self.controller.client.send_video_frame(cv2image.tobytes())
+                img = Image.fromarray(cv2image)
+                imgtk = ImageTk.PhotoImage(image=img)
+                label.imgtk = imgtk
+                label.configure(image=imgtk)
+
+            label.after(20, show_frames)
+
+        show_frames()
+
+        #lbl_my = tk.Label(my_cam_frame, text="your screen", font=("Helvetica", 16, "bold"), bg=self.accent_blue,
+        #                  fg="white")
+        #lbl_my.place(relx=0.5, rely=0.5, anchor="center")
 
         bottom_panel = tk.Frame(self, bg="#334155", height=220)
         bottom_panel.pack(side="bottom", fill="x")

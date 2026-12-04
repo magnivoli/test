@@ -1,5 +1,5 @@
 import tkinter as tk
-from BasePage import BasePage
+from GUIPages.BasePage import BasePage
 
 class WelcomePage(BasePage):
     def create_widgets(self):
